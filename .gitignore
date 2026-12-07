@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+.claude/settings.local.json
+# πρωτότυπες (μεγάλες) φωτογραφίες πριν τη συμπίεση
+**/originals/

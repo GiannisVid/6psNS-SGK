@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<!--
+  TEMPLATE ΕΚΔΗΛΩΣΗΣ — αντέγραψέ το στο events/<yyyy>-<slug>/ και άλλαξε:
+  1. data-theme παρακάτω: festive | spring | summer | carnival | graduation
+  2. <title>, meta description, og:*
+  3. το <script id="event-data"> (ημερομηνίες για countdown & ημερολόγιο)
+  4. όλα τα κείμενα (τα σημεία με ✏️ στα comments)
+-->
+<html lang="el" data-theme="festive">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js")</script>
+  <title>Χριστουγεννιάτικη Γιορτή 2026 · 6ο Σχολείο</title>
+  <meta name="description" content="Τραγούδια, θεατρικό και bazaar! Σας περιμένουμε την Παρασκευή 18 Δεκεμβρίου στις 18:00 στην αυλή του σχολείου.">
+
+  <!-- Preview σε Viber / Messenger / Facebook. Το og:image θέλει ΑΠΟΛΥΤΟ URL μετά το deploy. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Χριστουγεννιάτικη Γιορτή 2026 🎄">
+  <meta property="og:description" content="Παρασκευή 18/12 · 18:00 · Αυλή του σχολείου">
+  <!-- <meta property="og:image" content="https://ΤΟ-SITE-ΣΑΣ/events/2026-christmas/assets/og.jpg"> -->
+  <meta name="theme-color" content="#d62839">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=comfortaa:500,700|commissioner:400,600,800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- ✏️ Στοιχεία εκδήλωσης: τα διαβάζει το js/main.js για το countdown και το «Προσθήκη στο ημερολόγιο» -->
+  <script id="event-data" type="application/json">
+    {
+      "title": "Χριστουγεννιάτικη Γιορτή 2026",
+      "start": "2026-12-18T18:00:00+02:00",
+      "end": "2026-12-18T20:30:00+02:00",
+      "location": "Αυλή 6ου Σχολείου",
+      "description": "Τραγούδια, θεατρικό και bazaar με χειροποίητα δώρα!"
+    }
+  </script>
+
+  <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top">6th<span>vibes</span></a>
+    <nav aria-label="Κύρια πλοήγηση">
+      <ul>
+        <li><a href="#program">Πρόγραμμα</a></li>
+        <li><a href="#where">Πού</a></li>
+        <li><a href="#faq">Ερωτήσεις</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="top">
+      <div class="hero__shapes" aria-hidden="true">
+        <span class="shape shape--circle"></span>
+        <span class="shape shape--star">✦</span>
+        <span class="shape shape--blob"></span>
+        <span class="shape shape--star shape--star-2">✸</span>
+      </div>
+
+      <div class="container hero__inner">
+        <p class="sticker">Παρασκευή 18 Δεκεμβρίου · 18:00</p>
+        <h1 class="hero__title">
+          <!-- ✏️ Τύλιξε τη λέξη-«κλειδί» σε <mark> για highlight -->
+          Χριστουγεννιάτικη <mark>Γιορτή</mark> 2026
+        </h1>
+        <p class="hero__lead">
+          Τραγούδια, θεατρικό από τα τμήματα της Ε' και ΣΤ', και bazaar με χειροποίητα δώρα.
+          Φέρτε τη διάθεσή σας — εμείς φέρνουμε τα κουλουράκια!
+        </p>
+
+        <div class="hero__actions">
+          <button class="btn btn--primary" type="button" data-action="add-to-calendar">📅 Στο ημερολόγιό μου</button>
+          <a class="btn btn--ghost" href="#where">📍 Πού θα γίνει</a>
+        </div>
+
+        <div class="countdown" data-countdown aria-live="polite">
+          <div class="countdown__unit"><span data-cd="days">--</span><small>μέρες</small></div>
+          <div class="countdown__unit"><span data-cd="hours">--</span><small>ώρες</small></div>
+          <div class="countdown__unit"><span data-cd="minutes">--</span><small>λεπτά</small></div>
+          <div class="countdown__unit"><span data-cd="seconds">--</span><small>δεύτ.</small></div>
+        </div>
+        <p class="countdown__done" data-countdown-done hidden>🎉 Η γιορτή ξεκίνησε — τρέξτε!</p>
+      </div>
+    </section>
+
+    <!-- ===== MARQUEE ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <!-- ✏️ Λέξεις που περιγράφουν την εκδήλωση. Το js τις διπλασιάζει για συνεχή κύλιση. -->
+        <span>κάλαντα</span><span>✦</span><span>θεατρικό</span><span>✦</span><span>bazaar</span><span>✦</span>
+        <span>κουλουράκια</span><span>✦</span><span>λαχειοφόρος</span><span>✦</span><span>χορωδία</span><span>✦</span>
+      </div>
+    </div>
+
+    <!-- ===== ΤΙ ΘΑ ΓΙΝΕΙ ===== -->
+    <!-- ✏️ Όλα τα κείμενα από εδώ και κάτω είναι παράδειγμα: άλλαξέ τα -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__title reveal">Τι θα <mark>γίνει</mark>;</h2>
+        <div class="cards">
+          <article class="card reveal">
+            <span class="card__icon" aria-hidden="true">🎤</span>
+            <h3>Χορωδία</h3>
+            <p>Τα τμήματα της Α' έως Δ' τάξης ανοίγουν τη γιορτή με κάλαντα από όλη την Ελλάδα.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__icon" aria-hidden="true">🎭</span>
+            <h3>Θεατρικό</h3>
+            <p>«Το ξωτικό που έχασε το έλκηθρο» — μια κωμωδία γραμμένη από τους μαθητές της ΣΤ'.</p>
+          </article>
+          <article class="card reveal">
+            <span class="card__icon" aria-hidden="true">🎁</span>
+            <h3>Bazaar</h3>
+            <p>Χειροποίητα στολίδια και γλυκά. Τα έσοδα πάνε στη σχολική βιβλιοθήκη.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ΠΡΟΓΡΑΜΜΑ ===== -->
+    <section class="section section--soft" id="program">
+      <div class="container">
+        <h2 class="section__title reveal">Πρόγραμμα</h2>
+        <ol class="timeline">
+          <li class="reveal"><time>18:00</time><div><strong>Υποδοχή</strong><p>Ζεστή σοκολάτα στην είσοδο.</p></div></li>
+          <li class="reveal"><time>18:20</time><div><strong>Χορωδία</strong><p>Κάλαντα από τις μικρές τάξεις.</p></div></li>
+          <li class="reveal"><time>19:00</time><div><strong>Θεατρικό</strong><p>Διάρκεια περίπου 30 λεπτά.</p></div></li>
+          <li class="reveal"><time>19:40</time><div><strong>Bazaar &amp; λαχειοφόρος</strong><p>Κλήρωση στις 20:15!</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== ΠΟΥ ===== -->
+    <section class="section" id="where">
+      <div class="container where reveal">
+        <div>
+          <h2 class="section__title">Πού θα <mark>γίνει</mark>;</h2>
+          <p class="where__place">Αυλή 6ου Σχολείου</p>
+          <p class="where__address">Οδός Παραδείγματος 6, Πόλη</p>
+          <p class="where__note">Αν βρέξει, μεταφερόμαστε στο κλειστό γυμναστήριο. ☔</p>
+        </div>
+        <!-- OpenStreetMap αντί για Google Maps embed (χωρίς tracking). ✏️ Βάλε τις σωστές συντεταγμένες. -->
+        <a class="btn btn--primary" href="https://www.openstreetmap.org/?mlat=37.9838&amp;mlon=23.7275#map=18/37.9838/23.7275" target="_blank" rel="noopener">🗺️ Άνοιγμα χάρτη</a>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section section--soft" id="faq">
+      <div class="container container--narrow">
+        <h2 class="section__title reveal">Ερωτήσεις</h2>
+        <div class="faq">
+          <details class="reveal">
+            <summary>Χρειάζεται πρόσκληση;</summary>
+            <p>Όχι! Η είσοδος είναι ελεύθερη για γονείς, παππούδες, γιαγιάδες και φίλους.</p>
+          </details>
+          <details class="reveal">
+            <summary>Μπορώ να βγάλω φωτογραφίες;</summary>
+            <p>Μόνο το δικό σας παιδί, παρακαλούμε. Μην ανεβάζετε φωτογραφίες άλλων παιδιών στα social media.</p>
+          </details>
+          <details class="reveal">
+            <summary>Πώς πληρώνω στο bazaar;</summary>
+            <p>Μόνο μετρητά. Θα υπάρχουν ψιλά στο ταμείο.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="section cta reveal">
+      <div class="container">
+        <h2>Τα λέμε εκεί! 🎉</h2>
+        <div class="hero__actions">
+          <button class="btn btn--pop" type="button" data-action="confetti">Πάτα με ✨</button>
+          <button class="btn btn--ghost" type="button" data-action="share">📲 Στείλε το σε φίλους</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>6ο Σχολείο · Σύλλογος Γονέων &amp; Κηδεμόνων</p>
+      <p class="site-footer__small">Φτιαγμένο με 💛 από το <a href="../../">6th vibes</a></p>
+    </div>
+  </footer>
+
+  <canvas class="confetti-canvas" aria-hidden="true"></canvas>
+</body>
+</html>

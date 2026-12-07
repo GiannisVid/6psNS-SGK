@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6th vibes · Οι εκδηλώσεις του σχολείου μας</title>
+  <meta name="description" content="Όλες οι γιορτές και εκδηλώσεις του σχολείου σε ένα μέρος.">
+  <link rel="icon" href="_template/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=comfortaa:700|commissioner:400,600,800&display=swap">
+  <style>
+    :root { --bg:#fff8ef; --ink:#1d1a2f; --muted:#5b5670; --pop:#ffcc33; --primary:#d62839; --soft:#ffe8e3; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:1.05rem/1.6 "Commissioner", system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { width:min(100% - 2.5rem, 64rem); margin-inline:auto; }
+    header { padding-block: clamp(3rem, 10vw, 6rem) 2rem; }
+    h1 { font:700 clamp(2.8rem, 1.5rem + 7vw, 6rem)/1 "Comfortaa", system-ui, sans-serif; margin:0 0 1rem; letter-spacing:-.02em; }
+    h1 span { color:var(--primary); }
+    header p { color:var(--muted); font-size:1.2rem; max-width:36ch; margin:0; }
+    h2 { font:700 1.5rem "Comfortaa", sans-serif; margin:3rem 0 1.25rem; }
+    .grid { display:grid; gap:1.5rem; grid-template-columns:repeat(auto-fill, minmax(17rem, 1fr)); padding-bottom:4rem; }
+    .event {
+      display:block; text-decoration:none; color:inherit;
+      background:#fff; border:3px solid var(--ink); border-radius:1.25rem;
+      box-shadow:6px 6px 0 var(--ink); padding:1.5rem;
+      transition:transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s;
+    }
+    .event:hover, .event:focus-visible { transform:translate(-3px,-3px) rotate(-1deg); box-shadow:9px 9px 0 var(--ink); }
+    .event__emoji { font-size:2.2rem; }
+    .event__date { display:inline-block; font-weight:800; font-size:.85rem; background:var(--pop); border:2px solid var(--ink); border-radius:.5rem; padding:.15rem .6rem; margin:.75rem 0 .5rem; }
+    .event h3 { font:700 1.3rem/1.2 "Comfortaa", sans-serif; margin:0 0 .35rem; }
+    .event p { color:var(--muted); margin:0; }
+    .empty { border:3px dashed var(--muted); border-radius:1.25rem; padding:2rem; color:var(--muted); text-align:center; }
+    footer { background:var(--ink); color:var(--bg); text-align:center; padding:2rem; font-size:.9rem; }
+    :focus-visible { outline:3px dashed var(--primary); outline-offset:4px; }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <h1>6th <span>vibes</span> ✦</h1>
+    <p>Όλες οι γιορτές και οι εκδηλώσεις του σχολείου μας, σε ένα μέρος.</p>
+  </header>
+
+  <main class="wrap">
+    <h2>Επερχόμενες</h2>
+    <div class="grid">
+      <!-- EVENTS:UPCOMING — νέες κάρτες μπαίνουν εδώ (πιο κοντινή ημερομηνία πρώτη). Μορφή:
+      <a class="event" href="events/2026-christmas/">
+        <span class="event__emoji" aria-hidden="true">🎄</span><br>
+        <span class="event__date">Παρ 18 Δεκ · 18:00</span>
+        <h3>Χριστουγεννιάτικη Γιορτή</h3>
+        <p>Τραγούδια, θεατρικό και bazaar.</p>
+      </a>
+      -->
+      <p class="empty">Δεν υπάρχει ακόμη καμία εκδήλωση. Σύντομα κοντά σας! 🎈</p>
+    </div>
+
+    <!-- EVENTS:PAST — όταν περάσει μια εκδήλωση, μετέφερε την κάρτα της εδώ και ξεσχολίασε την ενότητα.
+    <h2>Προηγούμενες</h2>
+    <div class="grid">
+    </div>
+    -->
+  </main>
+
+  <footer>Φτιαγμένο με 💛 για το σχολείο μας</footer>
+</body>
+</html>
