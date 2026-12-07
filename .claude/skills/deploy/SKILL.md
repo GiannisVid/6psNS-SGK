@@ -16,6 +16,11 @@ URL: `https://<github-user>.github.io/<repo>/events/<φάκελος>/`
 ⚠️ Στο δωρεάν πλάνο το repo πρέπει να είναι **public** → ό,τι είναι στο repo το βλέπει όλος ο κόσμος (ξανά: όχι προσωπικά δεδομένα).
 
 ### Πρώτη φορά (setup)
+> **Κατάσταση:** το repo είναι ήδη συνδεδεμένο με `https://github.com/GiannisVid/6psNS-SGK` (branch `main`).
+> Το remote repo είναι **SHA-256** — αν ποτέ χρειαστεί νέο clone/init, χρησιμοποίησε `git init --object-format=sha256`,
+> αλλιώς το push αποτυγχάνει με «receiving end does not support this repository's hash algorithm».
+> Μένει μόνο το βήμα ενεργοποίησης του Pages (βλ. 2, τελευταία εντολή) αν δεν έχει γίνει.
+
 1. Έλεγξε: `git --version`, `gh --version`, `gh auth status`. Αν λείπει το `gh` ή δεν είναι logged in, ζήτα από τον χρήστη να τρέξει `gh auth login`.
 2. ```bash
    git init -b main
