@@ -1,0 +1,669 @@
+/* ==========================================================================
+   6th-vibes · event template
+   Αλλάζεις θέμα με <html data-theme="..."> : festive | spring | summer | carnival | graduation
+   Για δικό σου θέμα: αντέγραψε ένα block [data-theme] και άλλαξε τα χρώματα.
+   ΠΡΟΣΟΧΗ: το --on-primary πρέπει να έχει contrast ≥ 4.5:1 με το --primary.
+   ========================================================================== */
+
+/* ---------- Θέματα ---------- */
+:root,
+[data-theme="festive"] {          /* Χριστούγεννα, χειμερινές γιορτές */
+  --bg: #fff8ef;
+  --surface: #ffffff;
+  --soft: #ffe8e3;
+  --ink: #1d1a2f;
+  --muted: #5b5670;
+  --primary: #d62839;
+  --on-primary: #ffffff;
+  --accent: #1f7a5a;
+  --pop: #ffcc33;
+}
+[data-theme="spring"] {           /* Πάσχα, άνοιξη, περιβάλλον */
+  --bg: #f4fbf3;
+  --surface: #ffffff;
+  --soft: #dff4e8;
+  --ink: #18302a;
+  --muted: #4d6660;
+  --primary: #ff6f91;
+  --on-primary: #18302a;
+  --accent: #2a9d8f;
+  --pop: #ffd166;
+}
+[data-theme="summer"] {           /* γιορτή λήξης, αθλητικές μέρες */
+  --bg: #fffaf0;
+  --surface: #ffffff;
+  --soft: #dff3fb;
+  --ink: #102a43;
+  --muted: #486581;
+  --primary: #ff7a1a;
+  --on-primary: #102a43;
+  --accent: #0077b6;
+  --pop: #ffd60a;
+}
+[data-theme="carnival"] {         /* απόκριες, πάρτι, disco (σκούρο) */
+  --bg: #1b1036;
+  --surface: #2a1a52;
+  --soft: #24164a;
+  --ink: #fff7fb;
+  --muted: #cbbfe8;
+  --primary: #ff3d9a;
+  --on-primary: #1b1036;
+  --accent: #00d1c1;
+  --pop: #ffe14d;
+}
+[data-theme="graduation"] {       /* αποφοίτηση ΣΤ', βραβεύσεις */
+  --bg: #f6f5ff;
+  --surface: #ffffff;
+  --soft: #e7e5ff;
+  --ink: #14123a;
+  --muted: #514e7a;
+  --primary: #4f46e5;
+  --on-primary: #ffffff;
+  --accent: #b45309;
+  --pop: #22d3ee;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  --font-display: "Comfortaa", system-ui, sans-serif;
+  --font-body: "Commissioner", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 1.25rem;
+  --border: 3px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-sm: 3px 3px 0 var(--ink);
+  --space: clamp(4rem, 10vw, 7rem);
+  --ease-bounce: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; overflow-x: clip; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, .95rem + .25vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; margin: 0 0 .5em; }
+p { margin: 0 0 1em; }
+:focus-visible { outline: 3px dashed var(--primary); outline-offset: 4px; }
+
+mark {
+  background: none;
+  color: var(--primary);
+  position: relative;
+  white-space: nowrap;
+}
+mark::after {                                     /* «μαρκαδόρος» κάτω από τη λέξη */
+  content: "";
+  position: absolute;
+  left: -.05em; right: -.05em; bottom: .02em;
+  height: .28em;
+  background: var(--pop);
+  border-radius: 999px;
+  z-index: -1;
+  transform: rotate(-1.5deg);
+}
+
+.container { width: min(100% - 2.5rem, 68rem); margin-inline: auto; }
+.container--narrow { width: min(100% - 2.5rem, 46rem); }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem;
+  background: var(--ink); color: var(--bg);
+  padding: .5rem 1rem; border-radius: .5rem; z-index: 100;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .85rem clamp(1.25rem, 4vw, 2.5rem);
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+}
+.brand {
+  font-family: var(--font-display); font-weight: 700; font-size: 1.15rem;
+  text-decoration: none;
+}
+.brand span { color: var(--primary); }
+.site-header ul { display: flex; gap: clamp(.75rem, 3vw, 1.75rem); list-style: none; margin: 0; padding: 0; }
+.site-header nav a {
+  text-decoration: none; font-weight: 600; font-size: .95rem;
+  background: linear-gradient(var(--pop), var(--pop)) left bottom / 0 .3em no-repeat;
+  transition: background-size .3s;
+}
+.site-header nav a:hover { background-size: 100% .3em; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font: 700 1rem/1 var(--font-body);
+  padding: 1rem 1.5rem;
+  border: var(--border); border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  text-decoration: none; cursor: pointer;
+  transition: transform .2s var(--ease-bounce), box-shadow .2s;
+}
+.btn:hover { transform: translate(-2px, -2px) rotate(-1deg); box-shadow: 5px 5px 0 var(--ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
+.btn--primary { background: var(--primary); color: var(--on-primary); }
+.btn--ghost   { background: var(--surface); color: var(--ink); }
+.btn--pop     { background: var(--pop); color: #1d1a2f; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: min(92svh, 52rem);
+  display: grid; align-items: center;
+  padding-block: 3rem 4rem;
+  isolation: isolate;
+}
+.hero__inner { position: relative; }
+.sticker {
+  display: inline-block;
+  font-weight: 800; font-size: .95rem;
+  background: var(--pop); color: #1d1a2f;
+  padding: .45rem 1rem;
+  border: var(--border); border-radius: .75rem;
+  box-shadow: var(--shadow-sm);
+  transform: rotate(-3deg);
+  margin-bottom: 1.5rem;
+}
+.hero__title {
+  font-size: clamp(2.1rem, .9rem + 6.5vw, 6.5rem);   /* μακριές ελληνικές λέξεις → μικρό min */
+  letter-spacing: -.02em;
+  max-width: 18ch;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.hero__lead { font-size: clamp(1.05rem, 1rem + .5vw, 1.35rem); color: var(--muted); max-width: 40ch; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-block: 2rem; }
+
+/* διακοσμητικά σχήματα */
+.hero__shapes { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.shape { position: absolute; display: block; }
+.shape--circle {
+  width: clamp(10rem, 30vw, 24rem); aspect-ratio: 1;
+  right: -4rem; top: 10%;
+  border-radius: 50%;
+  background: var(--soft);
+  border: var(--border);
+  animation: float 9s ease-in-out infinite;
+}
+.shape--blob {
+  width: clamp(6rem, 16vw, 12rem); aspect-ratio: 1;
+  right: 18%; bottom: 8%;
+  background: var(--accent);
+  border-radius: 42% 58% 63% 37% / 45% 39% 61% 55%;
+  opacity: .9;
+  animation: float 7s ease-in-out infinite reverse, morph 12s ease-in-out infinite;
+}
+.shape--star {
+  right: 8%; top: 8%;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  color: var(--primary);
+  animation: spin 14s linear infinite;
+}
+.shape--star-2 { right: auto; left: 55%; top: auto; bottom: 18%; color: var(--pop); font-size: clamp(2rem, 4vw, 3rem); animation-duration: 20s; }
+
+@keyframes float { 50% { transform: translateY(-18px) rotate(4deg); } }
+@keyframes spin  { to { transform: rotate(360deg); } }
+@keyframes morph { 50% { border-radius: 58% 42% 37% 63% / 55% 61% 39% 45%; } }
+
+/* countdown */
+.countdown { display: flex; flex-wrap: wrap; gap: .75rem; }
+.countdown__unit {
+  min-width: 5.2rem;
+  padding: .8rem .6rem .6rem;
+  text-align: center;
+  background: var(--surface);
+  border: var(--border); border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
+}
+.countdown__unit:nth-child(even) { transform: rotate(2deg); }
+.countdown__unit:nth-child(odd)  { transform: rotate(-2deg); }
+.countdown__unit span {
+  display: block;
+  font: 700 clamp(1.8rem, 1.4rem + 2vw, 2.6rem)/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+.countdown__unit small { font-size: .8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.countdown__done { font: 700 1.5rem var(--font-display); color: var(--primary); }
+
+/* ---------- Marquee ---------- */
+.marquee {
+  overflow: hidden;
+  background: var(--ink); color: var(--bg);
+  border-block: var(--border);
+  transform: rotate(-1.5deg) scale(1.03);
+  padding-block: .9rem;
+}
+.marquee__track {
+  display: flex; gap: 1.5rem; width: max-content;
+  font: 700 clamp(1.25rem, 1rem + 1.5vw, 2rem) var(--font-display);
+  animation: marquee 30s linear infinite;
+}
+.marquee__track span:nth-child(4n+2) { color: var(--pop); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Sections ---------- */
+.section { padding-block: var(--space); }
+.section--soft { background: var(--soft); }
+.section__title { font-size: clamp(2rem, 1.4rem + 3vw, 3.5rem); margin-bottom: 2.5rem; }
+
+.cards { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.card {
+  background: var(--surface);
+  border: var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.75rem;
+  transition: transform .3s var(--ease-bounce);
+}
+.card:nth-child(3n+1) { --tilt: -1.2deg; }
+.card:nth-child(3n+2) { --tilt: .8deg; }
+.card:nth-child(3n+3) { --tilt: -.5deg; }
+.card.is-visible { transform: rotate(var(--tilt, 0)); }
+.card:hover { transform: rotate(0) translateY(-6px); }
+.card__icon {
+  display: grid; place-items: center;
+  width: 3.5rem; height: 3.5rem;
+  font-size: 1.8rem;
+  background: var(--soft);
+  border: var(--border); border-radius: 50%;
+  margin-bottom: 1rem;
+}
+.card h3 { font-size: 1.4rem; }
+.card p { color: var(--muted); margin: 0; }
+
+/* timeline */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; max-width: 44rem; }
+.timeline li {
+  display: grid; grid-template-columns: 5.5rem 1fr; gap: 1.25rem; align-items: start;
+  background: var(--surface);
+  border: var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1.1rem 1.4rem;
+}
+.timeline time {
+  font: 700 1.25rem var(--font-display);
+  background: var(--primary); color: var(--on-primary);
+  border-radius: .6rem; padding: .35rem .5rem; text-align: center;
+}
+.timeline strong { font-size: 1.1rem; }
+.timeline p { margin: .2rem 0 0; color: var(--muted); }
+
+/* where */
+.where {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem;
+  background: var(--surface);
+  border: var(--border); border-radius: calc(var(--radius) * 1.5);
+  box-shadow: var(--shadow);
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+}
+.where .section__title { margin-bottom: 1rem; }
+.where__place { font: 700 1.5rem var(--font-display); margin-bottom: .25rem; }
+.where__address, .where__note { color: var(--muted); margin: 0; }
+.where__note { margin-top: .75rem; }
+
+/* faq */
+.faq { display: grid; gap: 1rem; }
+.faq details {
+  background: var(--surface);
+  border: var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1.1rem 1.4rem;
+}
+.faq summary {
+  font-weight: 700; font-size: 1.1rem; cursor: pointer;
+  list-style: none; display: flex; justify-content: space-between; gap: 1rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 700 1.5rem/1 var(--font-display); color: var(--primary); transition: transform .3s var(--ease-bounce); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: .75rem 0 0; color: var(--muted); }
+
+/* cta */
+.cta { text-align: center; }
+.cta h2 { font-size: clamp(2.5rem, 1.5rem + 5vw, 5rem); }
+.cta .hero__actions { justify-content: center; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--ink); color: var(--bg);
+  padding-block: 2.5rem; text-align: center;
+}
+.site-footer p { margin: .25rem 0; }
+.site-footer__small { font-size: .875rem; opacity: .75; }
+
+/* ---------- Reveal on scroll ---------- */
+/* κρύβεται μόνο όταν τρέχει JS (η κλάση .js μπαίνει από inline script στο <head>) */
+.js .reveal { opacity: 0; translate: 0 30px; transition: opacity .6s ease, translate .6s var(--ease-bounce), transform .3s var(--ease-bounce); }
+.js .reveal.is-visible { opacity: 1; translate: 0 0; }
+
+/* ---------- Confetti ---------- */
+.confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 200; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 40rem) {
+  .site-header nav { display: none; }       /* λίγες ενότητες → αρκεί το scroll */
+  .countdown__unit { min-width: 4.2rem; }
+  .timeline li { grid-template-columns: 1fr; gap: .6rem; }
+  .timeline time { justify-self: start; }
+  .shape--circle { opacity: .6; }
+}
+
+/* ---------- Λιγότερη κίνηση για όποιον το ζητά ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; translate: none; }
+}
+
+/* ==========================================================================
+   2026-christmas · custom: νυχτερινό hero με χιόνι, λαμπάκια, Άγιο Βασίλη,
+   ξωτικό, μπισκοτάνθρωπο και bazaar σε πράσινο.
+   ========================================================================== */
+
+/* ---------- Hero: χειμωνιάτικη νύχτα ---------- */
+.hero--night {
+  --night: #0b2545;
+  display: block;
+  min-height: 0;
+  padding-block: 4.75rem 0;
+  color: #fff8ef;
+  background:
+    radial-gradient(ellipse 80% 60% at 75% 0%, #1f4f86 0%, transparent 70%),
+    linear-gradient(180deg, var(--night) 0%, #13315c 100%);
+}
+.hero--night .hero__lead { color: #d6e2f3; }
+.hero--night mark { color: var(--pop); }
+.hero--night mark::after { background: var(--primary); }
+.hero--night :focus-visible { outline-color: var(--pop); }
+.hero--night .countdown__done { color: var(--pop); }
+.hero--night .countdown__unit { color: var(--ink); }
+
+.hero__inner {
+  display: grid;
+  gap: 1rem;
+  padding-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+.hero__kicker {
+  display: block;
+  font-size: clamp(1.55rem, .9rem + 4vw, 3.6rem);
+  color: #fff8ef;
+}
+.hero--night .hero__title { max-width: none; }
+
+/* ουρανός, χιόνι, έδαφος */
+.hero__sky { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__ground {
+  position: absolute; left: 0; bottom: -1px;
+  width: 100%; height: clamp(3.5rem, 9vw, 7rem);
+  color: var(--bg);
+}
+.moon {
+  position: absolute; right: 9%; top: 5.5rem;
+  width: clamp(3.5rem, 7vw, 5.5rem); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffbe6, #ffe9a8 70%);
+  box-shadow: 0 0 40px 10px rgb(255 233 168 / .25);
+}
+.sky-star {
+  position: absolute; left: var(--x); top: var(--y);
+  color: #ffe9a8; font-size: 1.1rem;
+  animation: star-twinkle 3s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+@keyframes star-twinkle { 50% { opacity: .25; transform: scale(.6) rotate(45deg); } }
+
+/* λαμπάκια */
+.lights {
+  position: absolute; left: 0; right: 0; top: 0; height: 3rem;
+  display: flex; overflow: hidden;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 20'%3E%3Cpath d='M0 2 Q40 22 80 2' fill='none' stroke='%2393a8c4' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 80px 20px repeat-x;
+}
+.bulb { flex: 0 0 80px; position: relative; --c: #ff4d5e; }
+.bulb:nth-child(4n+2) { --c: #ffcc33; }
+.bulb:nth-child(4n+3) { --c: #3ddc97; }
+.bulb:nth-child(4n+4) { --c: #5ab0ff; }
+.bulb::before {
+  content: ""; position: absolute; left: calc(50% - 4px); top: 9px;
+  width: 8px; height: 6px; border-radius: 2px; background: #2b2d42;
+}
+.bulb::after {
+  content: ""; position: absolute; left: calc(50% - 7px); top: 13px;
+  width: 14px; height: 20px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c);
+  box-shadow: 0 0 14px 4px var(--c);
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+.bulb:nth-child(odd)::after { rotate: 10deg; }
+.bulb:nth-child(even)::after { rotate: -10deg; }
+.bulb:nth-child(3n)::after   { animation-delay: -.8s; }
+.bulb:nth-child(3n+1)::after { animation-delay: -1.6s; }
+@keyframes twinkle { 50% { opacity: .3; } }
+
+/* μπάλες που κρέμονται και κουνιούνται */
+.bauble {
+  position: absolute; left: var(--x); top: 0;
+  width: 2px; height: var(--len);
+  background: #93a8c4;
+  transform-origin: top center;
+  animation: swing var(--dur, 4s) ease-in-out infinite alternate;
+}
+.bauble::after {
+  content: ""; position: absolute; left: 50%; top: 100%;
+  width: var(--size); aspect-ratio: 1; translate: -50% 0;
+  border-radius: 50%; border: 3px solid var(--ink);
+  background: radial-gradient(circle at 32% 30%, rgb(255 255 255 / .7) 0 12%, transparent 14%), var(--c);
+}
+@keyframes swing { from { rotate: -8deg; } to { rotate: 8deg; } }
+
+/* ---------- Άγιος Βασίλης ---------- */
+.santa {
+  position: relative;
+  justify-self: center; align-self: end;
+  width: clamp(10rem, 40vw, 13rem);
+}
+.santa__btn {
+  display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer;
+  border-radius: 1rem;
+}
+.santa__svg {
+  display: block; width: 100%; height: auto; overflow: visible;
+  transform-origin: 50% 100%;
+  animation: santa-bob 2.8s ease-in-out infinite;
+  filter: drop-shadow(0 10px 0 rgb(0 0 0 / .18));
+}
+.santa__arm-r {
+  transform-origin: 160px 146px;
+  animation: wave 1.6s ease-in-out infinite;
+}
+.santa__btn:hover .santa__svg, .santa.is-talking .santa__svg { animation: santa-laugh .35s ease-in-out infinite; }
+.santa.is-talking .santa__mouth { transform: scale(1.3); transform-origin: 110px 130px; }
+@keyframes santa-bob { 50% { transform: translateY(-6px) rotate(-1.5deg); } }
+@keyframes wave { 0%, 100% { rotate: 6deg; } 50% { rotate: 32deg; } }
+@keyframes santa-laugh { 50% { transform: translateY(-4px) rotate(2deg) scale(1.02); } }
+
+.santa__bubble {
+  position: absolute; left: -2.5rem; top: -.5rem; z-index: 2;
+  margin: 0; padding: .5rem .9rem;
+  font: 700 1.1rem/1.2 var(--font-display);
+  color: var(--ink); background: var(--surface);
+  border: var(--border); border-radius: 1rem 1rem 1rem .2rem;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  opacity: 0; transform: scale(.4) rotate(-8deg); transform-origin: bottom left;
+  transition: opacity .2s, transform .35s var(--ease-bounce);
+  pointer-events: none;
+}
+.santa__bubble:empty { visibility: hidden; }
+.santa.is-talking .santa__bubble { opacity: 1; transform: scale(1) rotate(-4deg); }
+
+/* ---------- Marquee σε κόκκινο ---------- */
+.marquee { background: var(--primary); color: #fff; }
+.marquee__track span:nth-child(4n+2) { color: var(--pop); }
+
+/* ---------- Κάρτες ---------- */
+.cards { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.card__time {
+  display: inline-block; margin: 0 0 .6rem;
+  font-weight: 800; font-size: .9rem; color: var(--on-primary) !important;
+  background: var(--primary); border-radius: .5rem; padding: .15rem .6rem;
+}
+.card h3 { font-size: 1.3rem; }
+
+/* ---------- Πρόγραμμα ---------- */
+.program { position: relative; }
+.timeline li { grid-template-columns: 6rem 1fr; align-items: center; }
+.timeline time { line-height: 1.15; }
+.timeline time small { display: block; font: 600 .78rem/1.3 var(--font-body); }
+.gingerbread {
+  position: absolute; right: 0; top: -1rem;
+  width: clamp(4.5rem, 14vw, 10rem); height: auto;
+  transform-origin: 50% 100%;
+  animation: dance 1.4s ease-in-out infinite;
+}
+@keyframes dance {
+  0%, 100% { transform: rotate(-8deg); }
+  25% { transform: translateY(-10px) rotate(0); }
+  50% { transform: rotate(8deg); }
+  75% { transform: translateY(-10px) rotate(0); }
+}
+@media (min-width: 56rem) {
+  .gingerbread { right: 6%; top: 40%; }
+}
+
+/* ---------- Bazaar ---------- */
+.candy {
+  height: 16px;
+  background: repeating-linear-gradient(-45deg, var(--primary) 0 16px, #fff 16px 32px);
+  border-block: var(--border);
+}
+.section--green { background: var(--accent); color: #fff; }
+.section--green mark { color: var(--pop); }
+.section--green mark::after { background: var(--primary); }
+.section--green :focus-visible { outline-color: var(--pop); }
+.bazaar { display: grid; gap: 1rem 3rem; align-items: start; }
+.bazaar__lead { font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem); max-width: 32ch; }
+
+.donate-wrap { position: relative; isolation: isolate; padding-top: 5.6rem; }
+.elf {
+  position: absolute; right: 1.5rem; top: 0; z-index: 0;
+  width: 7.5rem; height: auto;
+  animation: peek 6s ease-in-out infinite;
+}
+.donate {
+  position: relative; z-index: 1;
+  background: var(--surface); color: var(--ink);
+  border: var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+}
+.donate h3 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); }
+.donate p { color: var(--muted); }
+@keyframes peek {
+  0%, 100% { transform: translateY(70%); }
+  15%, 70% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(0) rotate(6deg); }
+}
+
+.slots { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.slots li {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 1rem;
+  padding: .75rem 1rem;
+  background: var(--soft);
+  border: 2px solid var(--ink); border-radius: .9rem;
+}
+.slots li span { font-weight: 800; color: #b01e2c; }
+.slots li.is-past { background: var(--surface); }
+.slots li.is-past strong, .slots li.is-past span:not(.slots__past) { text-decoration: line-through; }
+.slots__past { font-size: .8rem; font-weight: 700; color: var(--muted) !important; }
+
+@media (min-width: 56rem) {
+  .bazaar { grid-template-columns: 1fr 1.1fr; }
+}
+
+/* ---------- CTA ---------- */
+.cta__sub { font-size: 1.2rem; color: var(--muted); }
+
+/* ---------- Desktop hero ---------- */
+@media (min-width: 56rem) {
+  .hero__inner { grid-template-columns: 1fr minmax(14rem, 20rem); align-items: end; }
+  .santa { width: 100%; }
+  .hero__text { padding-bottom: 2.5rem; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 40rem) {
+  .moon, .bauble, .sky-star { display: none; }
+  .timeline li { grid-template-columns: 1fr; }
+  .timeline time { display: flex; align-items: baseline; gap: .5rem; }
+  .timeline time small { display: inline; }
+  .santa__bubble { left: -1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+}
+
+/* ---------- Μουσική & κεράσματα ---------- */
+.treats {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; gap: 1.5rem;
+  margin-top: 3rem;
+  background: var(--pop); color: #1d1a2f;
+  border: var(--border); border-radius: calc(var(--radius) * 1.5);
+  box-shadow: var(--shadow);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+.treats h3 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); }
+.treats mark::after { background: #fff; }
+.treats p { margin: 0; font-size: 1.15rem; font-weight: 600; }
+.treats__list {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: .85rem;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+.treats__list li {
+  display: flex; align-items: center; gap: .75rem;
+  background: var(--surface);
+  border: 2px solid var(--ink); border-radius: 1rem;
+  box-shadow: var(--shadow-sm);
+  padding: .75rem 1rem;
+  font-weight: 800; line-height: 1.25;
+}
+.treats__list li:nth-child(odd)  { rotate: -1.2deg; }
+.treats__list li:nth-child(even) { rotate: 1deg; }
+.treats__list small { display: block; font-weight: 600; color: var(--muted); }
+.treats__emoji { font-size: 1.9rem; line-height: 1; }
+.treats__notes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.treats__notes span {
+  position: absolute; left: var(--x); bottom: 10%;
+  font: 700 2.2rem/1 var(--font-display); color: var(--primary);
+  opacity: 0;
+  animation: note-float 4s ease-in-out infinite;
+  animation-delay: var(--d);
+}
+@keyframes note-float {
+  0%   { opacity: 0; transform: translateY(0) rotate(-10deg); }
+  20%  { opacity: .55; }
+  80%  { opacity: .55; }
+  100% { opacity: 0; transform: translateY(-9rem) rotate(12deg); }
+}
+@media (min-width: 56rem) {
+  .treats { grid-template-columns: 1fr 1.7fr; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .treats__notes { display: none; }
+}
