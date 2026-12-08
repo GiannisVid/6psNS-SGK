@@ -667,3 +667,7 @@ mark::after {                                     /* «μαρκαδόρος» κ
 @media (prefers-reduced-motion: reduce) {
   .treats__notes { display: none; }
 }
+
+/* ---------- Logo Συλλόγου στο header ---------- */
+.brand--logo { display: flex; align-items: center; border-radius: 50%; }
+.brand--logo img { height: 3.1rem; width: auto; mix-blend-mode: multiply; }   /* το λευκό του jpg «σβήνει» στο κρεμ */
